@@ -8,6 +8,7 @@ copyright: 本站内容为个人写作样稿
 theme:
   name: material
   language: zh
+  font: false
   palette:
     - scheme: default
       primary: custom

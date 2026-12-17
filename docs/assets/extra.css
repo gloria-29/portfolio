@@ -1,20 +1,122 @@
+/* ===== 薰衣草紫 · Notion / AFFiNE 风格 ===== */
 :root, [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1d5b45;
-  --md-primary-fg-color--light: #2f7a5f;
-  --md-primary-fg-color--dark: #134232;
-  --md-accent-fg-color: #2f7a5f;
+  --lav: #8b7ad8;          /* 主色：薰衣草紫 */
+  --lav-deep: #6c5bc4;     /* 链接、强调 */
+  --lav-soft: #f1eefc;     /* 浅底 */
+  --lav-line: #e6e1f7;
+  --radius: 14px;
+  --md-primary-fg-color: var(--lav);
+  --md-primary-fg-color--light: #a99bea;
+  --md-primary-fg-color--dark: var(--lav-deep);
+  --md-accent-fg-color: var(--lav-deep);
+  --md-typeset-a-color: var(--lav-deep);
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #37352f;               /* Notion 正文色 */
+  --md-default-fg-color--light: #6b6a66;
+  --md-default-fg-color--lighter: #9b9a97;
+  --md-default-fg-color--lightest: #ebeae7;
+  --md-code-bg-color: #f7f6f3;
 }
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #1d5b45;
-  --md-accent-fg-color: #6fbf9d;
+[data-md-color-scheme="slate"], body[data-md-color-scheme="slate"] {
+  --lav: #b3a6f4;
+  --lav-deep: #c7bdfa;
+  --lav-soft: #2a2638;
+  --lav-line: #3a3550;
+  --md-primary-fg-color: var(--lav);
+  --md-accent-fg-color: var(--lav-deep);
+  --md-typeset-a-color: var(--lav-deep);
+  --md-default-bg-color: #191919;
+  --md-default-fg-color: #e6e6e4;
+  --md-default-fg-color--light: #b5b5b2;
+  --md-default-fg-color--lightest: #2f2f2f;
+  --md-code-bg-color: #232323;
+  --md-hue: 255;
 }
-.md-typeset h1, .md-typeset h2 { color: var(--md-primary-fg-color); }
-[data-md-color-scheme="slate"] .md-typeset h1,
-[data-md-color-scheme="slate"] .md-typeset h2 { color: #8fd3b5; }
-.work-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.2rem 0; }
-.work-card { border:1px solid var(--md-default-fg-color--lightest); border-radius:8px; padding:1rem 1.1rem; }
+
+/* 字体：无衬线，留白多 */
+body, input {
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.md-typeset { font-size: .84rem; line-height: 1.8; }
+.md-grid { max-width: 1120px; }
+
+/* 顶栏：白底、细线，不用大色块 */
+.md-header {
+  background: color-mix(in srgb, var(--md-default-bg-color) 88%, transparent);
+  color: var(--md-default-fg-color);
+  backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-header__title { font-weight: 600; }
+.md-header__button, .md-header .md-icon { color: var(--md-default-fg-color--light); }
+.md-tabs { background: var(--md-default-bg-color); color: var(--md-default-fg-color--light); }
+
+/* 搜索框圆角 */
+.md-search__form { border-radius: 999px; background: var(--md-code-bg-color); }
+.md-search__input { color: var(--md-default-fg-color); }
+.md-search__input::placeholder { color: var(--md-default-fg-color--lighter); }
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: var(--radius) var(--radius) 0 0; }
+.md-search__output { border-radius: 0 0 var(--radius) var(--radius); }
+
+/* 标题 */
+.md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -.01em; margin-bottom: .8em; }
+.md-typeset h2 { font-weight: 650; color: var(--md-default-fg-color); margin-top: 2em; }
+.md-typeset h3 { font-weight: 600; }
+
+/* 侧栏导航：选中项淡紫圆角块 */
+.md-nav__link { border-radius: 8px; padding: .15rem .5rem; margin-left: -.5rem; transition: background .15s; }
+.md-nav__link:hover { background: var(--lav-soft); color: var(--md-default-fg-color); }
+.md-nav__link--active { background: var(--lav-soft); color: var(--lav-deep) !important; font-weight: 600; }
+
+/* 作品卡片 */
+.work-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.1rem; margin:1.4rem 0; }
+.work-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+  background: var(--md-default-bg-color);
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+}
+.work-card:hover {
+  border-color: var(--lav-line);
+  box-shadow: 0 6px 24px rgba(108, 91, 196, .10);
+  transform: translateY(-2px);
+}
 .work-card h3 { margin-top:0 !important; font-size:1rem; }
-.work-card p { margin:.3rem 0; font-size:.78rem; }
-.tag { display:inline-block; font-size:.65rem; padding:1px 8px; border-radius:10px; background:#e6f0ec; color:#1d5b45; margin-right:4px; }
-[data-md-color-scheme="slate"] .tag { background:#24433a; color:#bfe6d4; }
-.status-todo { color:#b26b00; font-weight:600; }
+.work-card h3 a { color: var(--md-default-fg-color) !important; }
+.work-card p { margin:.35rem 0; font-size:.78rem; color: var(--md-default-fg-color--light); }
+.tag {
+  display:inline-block; font-size:.66rem; padding:2px 10px; border-radius:999px;
+  background: var(--lav-soft); color: var(--lav-deep); margin: 0 4px 4px 0;
+}
+
+/* 提示框、代码、表格、图片统一大圆角 */
+.md-typeset .admonition, .md-typeset details {
+  border-radius: var(--radius); border: 1px solid var(--lav-line); border-left-width: 1px;
+  box-shadow: none; background: var(--lav-soft); font-size: .8rem;
+}
+.md-typeset .admonition-title, .md-typeset summary { background: transparent !important; border-radius: var(--radius) var(--radius) 0 0; }
+.md-typeset pre > code, .md-typeset .highlight { border-radius: 10px; }
+.md-typeset :not(pre) > code { border-radius: 6px; padding: .1em .4em; color: #c4554d; }
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code { color: #ff8c84; }
+.md-typeset table:not([class]) { border-radius: 12px; overflow: hidden; border: 1px solid var(--md-default-fg-color--lightest); box-shadow: none; }
+.md-typeset table:not([class]) th { background: var(--md-code-bg-color); font-weight: 600; }
+.md-typeset img { border-radius: 12px; }
+.md-typeset .md-button { border-radius: 999px; }
+
+/* 页脚安静一点 */
+.md-footer, .md-footer-meta { background: var(--md-default-bg-color); color: var(--md-default-fg-color--lighter); }
+.md-footer-meta { border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-footer__link, .md-footer-meta__inner, .md-copyright { color: var(--md-default-fg-color--light); }
+.status-todo { color: var(--lav-deep); font-weight: 600; }
+
+/* 提示框统一成薰衣草色（覆盖 note/tip 等默认蓝绿色） */
+.md-typeset .admonition, .md-typeset details { border-color: var(--lav-line) !important; }
+.md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--lav-deep) !important; }
+.md-typeset .admonition-title, .md-typeset summary { padding-top: .6rem; }
+.md-typeset .tabbed-labels > label { border-radius: 8px 8px 0 0; }
+.md-typeset .tabbed-set > input:checked + label, .md-typeset .tabbed-labels > label:hover { color: var(--lav-deep); }
+.md-typeset .tabbed-labels::before { background: var(--lav); }
