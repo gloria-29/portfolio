@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap");
 /* ===== 薰衣草紫 · Notion / AFFiNE 风格 ===== */
 :root, [data-md-color-scheme="default"] {
   --lav: #8b7ad8;          /* 主色：薰衣草紫 */
@@ -33,13 +34,16 @@
   --md-hue: 255;
 }
 
-/* 字体：无衬线，留白多 */
-body, input {
-  font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
-               "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+/* 字体：衬线（宋体/思源宋体），代码保持等宽 */
+body, input, .md-typeset, .md-nav, .md-header, .md-header__topic, .md-ellipsis, .md-search__input {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
+               Georgia, "Times New Roman", "SimSun", serif;
   -webkit-font-smoothing: antialiased;
 }
-.md-typeset { font-size: .84rem; line-height: 1.8; }
+.md-typeset code, .md-typeset pre, .md-typeset kbd {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.md-typeset { font-size: .86rem; line-height: 1.85; letter-spacing: .01em; }
 .md-grid { max-width: 1120px; }
 
 /* 顶栏：白底、细线，不用大色块 */
